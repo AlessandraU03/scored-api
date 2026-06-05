@@ -1,0 +1,16 @@
+from abc import ABC, abstractmethod
+from typing import Optional, List
+from app.domain.entities.like import Like
+
+
+class ILikeRepository(ABC):
+    @abstractmethod
+    def save(self, like: Like) -> Like: ...
+    @abstractmethod
+    def delete(self, user_id: int, track_id: int) -> bool: ...
+    @abstractmethod
+    def find(self, user_id: int, track_id: int) -> Optional[Like]: ...
+    @abstractmethod
+    def count_by_track(self, track_id: int) -> int: ...
+    @abstractmethod
+    def liked_by_user(self, user_id: int, track_id: int) -> bool: ...
